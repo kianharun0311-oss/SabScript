@@ -1,0 +1,21 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local button = script.Parent
+
+button.MouseButton1Click:Connect(function()
+	local character = player.Character
+	if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+
+	local players = Players:GetPlayers()
+	if #players <= 1 then return end
+
+	local randomPlayer
+	repeat
+		randomPlayer = players[math.random(#players)]
+	until randomPlayer ~= player
+
+	if randomPlayer.Character and randomPlayer.Character:FindFirstChild("HumanoidRootPart") then
+		character.HumanoidRootPart.CFrame =
+			randomPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+	end
+end)
